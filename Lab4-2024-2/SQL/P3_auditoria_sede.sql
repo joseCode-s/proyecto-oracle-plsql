@@ -1,0 +1,19 @@
+CREATE OR REPLACE TRIGGER TG_AUDITORIA_SEDE
+BEFORE INSERT OR UPDATE ON SEDE
+FOR EACH ROW
+BEGIN
+    IF INSERTING THEN
+        :NEW.FECHA_CREACION:=SYSDATE;
+        :NEW.FECHA_ULTIMA_MODIFICACION:=SYSDATE;
+    ELSIF UPDATING THEN
+        :NEW.FECHA_ULTIMA_MODIFICACION:=SYSDATE;
+    END IF;
+END;
+SELECT * FROM SEDE;
+--INSERTANDO
+insert into SEDE (id_sede, nombre_sede, distrito, provincia, area_sede, direccion, telefono) values (9,
+'Almacen Lima Centro', 'Cercado de Lima', 'Lima', 1200, 'Av Andahuaylas 1258', '999654123');
+--ACTUALIZANDO
+UPDATE SEDE
+SET NOMBRE_SEDE='Almacen Central'
+WHERE ID_SEDE=1;
